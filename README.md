@@ -2,7 +2,9 @@
 
 A responsive frontend for a Spotify song stream prediction app. The page explains the prediction workflow, presents the six model inputs, and includes an animated waveform preview that responds to tempo and share-played controls.
 
-**Live app:** https://spotify-main-1.onrender.com
+**Live demo:** https://myproject-rohit-b338.vercel.app
+
+**Prediction app:** https://spotify-main-1.onrender.com
 
 ## Features
 
