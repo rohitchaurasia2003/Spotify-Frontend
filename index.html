@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stream Forecast – Predict how far a song will travel</title>
+<meta name="description" content="Enter a song's details and get a predicted stream count from two blended machine-learning models.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="nav">
+  <a class="logo" href="#top"><span class="logo-mark" aria-hidden="true"></span>Stream Forecast</a>
+  <nav>
+    <a href="#how">How it works</a>
+    <a href="#inputs">Inputs</a>
+    <a href="#models">Models</a>
+    <a class="btn btn-sm" href="https://spotify-main-1.onrender.com">Open the app</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-copy">
+      <h1>How far will this song travel?</h1>
+      <p class="lead">Enter a song's details and get a predicted stream count from two blended models. No spreadsheets, no guesswork.</p>
+      <div class="cta-row">
+        <a class="btn" href="https://spotify-main-1.onrender.com">Predict streams</a>
+        <a class="btn btn-ghost" href="#how">See how it works</a>
+      </div>
+    </div>
+
+    <figure class="stage" aria-label="Interactive waveform preview">
+      <div class="wave" id="wave" aria-hidden="true"></div>
+      <div class="controls">
+        <label>Tempo <output id="tempoOut">128 bpm</output>
+          <input id="tempo" type="range" min="60" max="200" value="128">
+        </label>
+        <label>Share of the song played <output id="shareOut">72%</output>
+          <input id="share" type="range" min="10" max="100" value="72">
+        </label>
+      </div>
+      <figcaption>Illustration of two of the inputs. Run the app for a real forecast.</figcaption>
+    </figure>
+  </section>
+
+  <section id="how" class="section">
+    <h2>From song details to a stream count in three steps</h2>
+    <ol class="steps">
+      <li><h3>Enter the details</h3><p>Pick the album, album type, release year and length, then set the tempo and how much of the song people usually play.</p></li>
+      <li><h3>Two models run</h3><p>A gradient boosting model and a random forest each make their own prediction from the same inputs.</p></li>
+      <li><h3>Read the blend</h3><p>The two predictions are blended into one stream forecast, so a single model's blind spot matters less.</p></li>
+    </ol>
+  </section>
+
+  <section id="inputs" class="section">
+    <h2>Six inputs, all things you already know about the song</h2>
+    <dl class="inputs">
+      <div><dt>Album</dt><dd>Albums the model has seen give the sharpest results.</dd></div>
+      <div><dt>Album type</dt><dd>Album, single or compilation changes how a song is discovered.</dd></div>
+      <div><dt>Release year</dt><dd>Captures how streaming habits shift over time.</dd></div>
+      <div><dt>Length</dt><dd>Entered in seconds, from short singles to long cuts.</dd></div>
+      <div><dt>Tempo</dt><dd>Set in beats per minute, from slow to fast.</dd></div>
+      <div><dt>Share played</dt><dd>The average portion of the song listeners actually play.</dd></div>
+    </dl>
+  </section>
+
+  <section id="models" class="section models">
+    <div>
+      <h2>Two models are steadier than one</h2>
+      <p>Gradient boosting learns by correcting its own mistakes step by step. Random forest averages many independent decision trees. They fail in different ways, so blending them gives a more stable forecast.</p>
+    </div>
+    <div class="blend" role="img" aria-label="Blend of gradient boosting and random forest">
+      <div class="blend-bar"><span class="gb"></span><span class="rf"></span></div>
+      <ul>
+        <li><i class="dot gb"></i>Gradient boosting</li>
+        <li><i class="dot rf"></i>Random forest</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="final">
+    <h2>Find out where your next song could go</h2>
+    <a class="btn" href="https://spotify-main-1.onrender.com">Predict streams</a>
+  </section>
+</main>
+
+<footer>
+  <span>Stream Forecast</span>
+  <span><b>Made by Rohit Chaurasiya with ❤️</b></span>
+  <span>Predictions are estimates, not guarantees.</span>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
